@@ -1,0 +1,253 @@
+/* ============================================
+   LightCall design system
+   Concept: the product's "interface" is a phone ringing —
+   so the visual language borrows from call/signal states:
+   a pulsing ring indicator, dial-pad-inspired numerals,
+   and an amber/graphite palette (streetlight glow at night).
+   ============================================ */
+
+:root {
+  --graphite-950: #14161a;
+  --graphite-900: #1c1f26;
+  --graphite-800: #262a33;
+  --graphite-700: #3a3f4b;
+  --graphite-400: #8891a3;
+  --graphite-200: #d3d7e0;
+  --paper: #f6f4ef;
+  --amber: #f5a623;
+  --amber-dim: #7a5a1e;
+  --signal-green: #4caf7d;
+  --signal-red: #d9634a;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--graphite-950);
+  color: var(--graphite-200);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* --- Layout shell --- */
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.ring-mark {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.ring-mark::before {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  opacity: 0.5;
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+.ring-mark span { font-size: 0.7rem; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+.brand small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.65rem;
+  color: var(--graphite-400);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --- Typography --- */
+h1 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 0.5rem;
+}
+.lede {
+  color: var(--graphite-400);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 0.6rem;
+}
+
+/* --- Forms --- */
+.field { margin-bottom: 1.1rem; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--graphite-400);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+.field input {
+  width: 100%;
+  background: var(--graphite-900);
+  border: 1px solid var(--graphite-700);
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+.field .hint { font-size: 0.72rem; color: var(--graphite-400); margin-top: 0.35rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--amber); color: var(--graphite-950); }
+.btn-primary:hover:not(:disabled) { opacity: 0.9; }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--graphite-700);
+  color: var(--graphite-200);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--graphite-400);
+  margin-top: 1.5rem;
+}
+.form-footer a { color: var(--amber); font-weight: 500; }
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.2rem;
+  display: none;
+}
+.alert.show { display: block; }
+.alert-error { background: rgba(217, 99, 74, 0.12); color: #e8917c; border: 1px solid rgba(217, 99, 74, 0.3); }
+.alert-success { background: rgba(76, 175, 125, 0.12); color: #7fd9ac; border: 1px solid rgba(76, 175, 125, 0.3); }
+
+/* --- Dashboard specific --- */
+.status-card {
+  background: var(--graphite-900);
+  border: 1px solid var(--graphite-700);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--graphite-800);
+  font-size: 0.9rem;
+}
+.status-row:last-child { border-bottom: none; }
+.status-row .label { color: var(--graphite-400); }
+.status-row .value { font-weight: 600; color: var(--paper); font-family: var(--font-mono); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge-active { background: rgba(76, 175, 125, 0.15); color: var(--signal-green); }
+.badge-inactive, .badge-expired { background: rgba(217, 99, 74, 0.15); color: var(--signal-red); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.big-number {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--paper);
+  line-height: 1;
+}
+.big-number-label {
+  font-size: 0.78rem;
+  color: var(--graphite-400);
+  margin-top: 0.3rem;
+}
+
+.logout-link {
+  font-size: 0.82rem;
+  color: var(--graphite-400);
+  margin-left: auto;
+}
+
+.footer-note {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--graphite-700);
+  text-align: center;
+}

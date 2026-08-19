@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LightCall</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Remita inline payment widget -->
+  <script src="https://remitademo.net/payment/v1/remita-pay-inline.bundle.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="ring-mark"><span>&#9742;</span></div>
+      <div class="brand">LightCall<small id="userName">Loading&hellip;</small></div>
+      <a href="#" id="logoutBtn" class="logout-link">Log out</a>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="status-card">
+      <span class="badge" id="statusBadge"><span class="badge-dot"></span><span id="statusText">Checking&hellip;</span></span>
+      <div style="margin-top: 1.1rem;">
+        <div class="big-number" id="daysRemaining">—</div>
+        <div class="big-number-label">days remaining on this subscription</div>
+      </div>
+    </div>
+
+    <div class="status-card">
+      <div class="status-row">
+        <span class="label">Registered number</span>
+        <span class="value" id="phoneVal">—</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Subscription ends</span>
+        <span class="value" id="endVal">—</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Number active on device</span>
+        <span class="value" id="activeVal">—</span>
+      </div>
+    </div>
+
+    <button id="payBtn" class="btn btn-primary">Pay ₦200 — activate / renew</button>
+
+    <div class="footer-note">LIGHTCALL — REAL-TIME DEVICE SYNC COMING SOON</div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
